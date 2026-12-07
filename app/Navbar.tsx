@@ -72,6 +72,13 @@ export default function Navbar() {
               </Link>
             );
           })}
+          <Link
+            className="nav-talk-link"
+            href="/contact"
+            onClick={() => setMenuOpen(false)}
+          >
+            Let&apos;s talk <ArrowUpRight size={15} aria-hidden="true" />
+          </Link>
         </div>
 
         <Link className="talk-button" href="/contact">

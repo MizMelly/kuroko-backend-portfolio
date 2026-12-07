@@ -87,7 +87,10 @@ function validateContactPayload(payload: ContactPayload) {
   if (!fields.subject) errors.subject = "Enter a subject.";
   else if (fields.subject.length > fieldLimits.subject) {
     errors.subject = "Subject must be 150 characters or fewer.";
-  } else if (/[\r\n]/.test(fields.subject) || hasUnsafeControlCharacters(fields.subject)) {
+  } else if (
+    /[\r\n]/.test(fields.subject) ||
+    hasUnsafeControlCharacters(fields.subject)
+  ) {
     errors.subject = "Subject contains unsupported characters.";
   }
 
@@ -140,6 +143,7 @@ export async function POST(request: Request) {
 
   const reader = request.body.getReader();
   const chunks: Uint8Array[] = [];
+  console.log("");
   let totalBytes = 0;
   try {
     while (true) {
@@ -191,7 +195,10 @@ export async function POST(request: Request) {
   }
 
   const contactPayload = payload;
-  if (typeof contactPayload.company === "string" && contactPayload.company.trim()) {
+  if (
+    typeof contactPayload.company === "string" &&
+    contactPayload.company.trim()
+  ) {
     return NextResponse.json({ message: "Message sent." });
   }
 
@@ -212,7 +219,8 @@ export async function POST(request: Request) {
     console.error("Contact form unavailable: BREVO_API_KEY is not configured.");
     return NextResponse.json(
       {
-        message: "The contact form is temporarily unavailable. Please email directly.",
+        message:
+          "The contact form is temporarily unavailable. Please email directly.",
         errors: {},
       },
       { status: 503 },
@@ -224,7 +232,8 @@ export async function POST(request: Request) {
     console.error("Contact form unavailable: BREVO_SENDER_EMAIL is invalid.");
     return NextResponse.json(
       {
-        message: "The contact form is temporarily unavailable. Please email directly.",
+        message:
+          "The contact form is temporarily unavailable. Please email directly.",
         errors: {},
       },
       { status: 503 },
@@ -272,7 +281,8 @@ export async function POST(request: Request) {
     );
     return NextResponse.json(
       {
-        message: "Could not send your message. Please try again or email directly.",
+        message:
+          "Could not send your message. Please try again or email directly.",
         errors: {},
       },
       { status: 502 },
@@ -329,12 +339,15 @@ export async function POST(request: Request) {
 
     return NextResponse.json(
       {
-        message: "Could not send your message. Please try again or email directly.",
+        message:
+          "Could not send your message. Please try again or email directly.",
         errors: {},
       },
       { status: 502 },
     );
   }
 
-  return NextResponse.json({ message: "Thanks for reaching out. Your message has been sent." });
+  return NextResponse.json({
+    message: "Thanks for reaching out. Your message has been sent.",
+  });
 }

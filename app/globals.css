@@ -4994,3 +4994,218 @@ textarea:focus-visible {
     padding-top: 20px;
   }
 }
+
+@keyframes portfolio-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-copy,
+.hero-architecture,
+.hero-bottom-bar {
+  animation: portfolio-enter 620ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.hero-architecture {
+  animation-delay: 110ms;
+}
+
+.hero-bottom-bar {
+  animation-delay: 190ms;
+}
+
+.diagram-node {
+  animation: portfolio-enter 520ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+.diagram-client {
+  animation-delay: 180ms;
+}
+
+.diagram-database {
+  animation-delay: 260ms;
+}
+
+.diagram-api {
+  animation-delay: 340ms;
+}
+
+.diagram-request {
+  animation-delay: 420ms;
+}
+
+.diagram-payment {
+  animation-delay: 500ms;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-project-card,
+  .home-skill-card,
+  .home-engineering-item,
+  .home-architecture-step,
+  .headless-architecture-card {
+    transition: transform 180ms ease, border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .home-project-card:hover,
+  .home-skill-card:hover,
+  .home-engineering-item:hover,
+  .home-architecture-step:hover,
+  .headless-architecture-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.nav-talk-link {
+  display: none;
+}
+
+.footer-links a svg {
+  flex: 0 0 auto;
+  stroke-width: 2;
+}
+
+@media (max-width: 800px) {
+  .navbar .talk-button {
+    display: none;
+  }
+
+  .navbar .nav-talk-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-architecture {
+    height: 300px;
+    background-size: 28px 28px;
+  }
+
+  .diagram-label,
+  .diagram-process {
+    font-size: 9px;
+  }
+
+  .diagram-caption {
+    font-size: 9px;
+  }
+
+  .diagram-node {
+    width: 31%;
+    min-width: 0;
+    height: 50px;
+    gap: 5px;
+    padding: 7px 9px;
+  }
+
+  .diagram-node strong {
+    font-size: 8px;
+  }
+
+  .diagram-node svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .diagram-api span {
+    font-size: 8px;
+    overflow-wrap: anywhere;
+  }
+
+  .diagram-api {
+    left: 35%;
+    width: 30%;
+    min-width: 0;
+    height: 64px;
+  }
+
+  .diagram-label {
+    left: 24%;
+    width: 52%;
+    top: 34%;
+    z-index: 2;
+    white-space: nowrap;
+  }
+
+  .diagram-process {
+    left: 0;
+    width: 100%;
+    top: 65%;
+    z-index: 2;
+    font-size: 8px;
+    white-space: nowrap;
+  }
+
+  .diagram-request,
+  .diagram-payment {
+    bottom: 12%;
+  }
+
+  .hero-bottom-bar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 13px;
+  }
+
+  .hero-focus-list {
+    gap: 8px 14px;
+    font-size: 10px;
+  }
+
+  .hero-focus-primary {
+    width: auto;
+    font-size: 10px;
+  }
+
+  .scroll-cue {
+    align-self: flex-end;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .home-architecture-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .home-architecture-step:nth-child(n) {
+    min-height: 138px;
+    grid-row: auto;
+    grid-column: auto;
+    padding: 16px 14px;
+  }
+
+  .home-architecture-step:nth-child(odd):not(:last-child)::after {
+    content: "→";
+    top: 50%;
+    right: -18px;
+    bottom: auto;
+    left: auto;
+    transform: translate(50%, -50%);
+  }
+
+  .home-architecture-step:nth-child(even):not(:last-child)::after {
+    content: none;
+  }
+}
