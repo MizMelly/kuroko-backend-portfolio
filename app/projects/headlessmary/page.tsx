@@ -225,7 +225,16 @@ export default function HeadlessMaryCaseStudy() {
           <div className="headless-case-footer">
             <span>
               <Network size={16} aria-hidden="true" />
-              Repository link pending
+              <span>
+                Client project - source code is private -{" "}
+                <a
+                  href="https://www.headlessmary.com"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  www.headlessmary.com
+                </a>
+              </span>
             </span>
             <a className="button button-primary" href="mailto:Jkuroko@gmail.com">
               Ask about this project

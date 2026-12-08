@@ -286,10 +286,6 @@ export default function Home() {
               </div>
             </article>
           </div>
-          <p className="projects-repository-note">
-            GitHub repositories: links pending. No repository links have been
-            provided yet.
-          </p>
         </section>
 
         <section className="home-about-preview" id="about">
